@@ -27,5 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 17: Comprehensive maintenance APIs (`ResetAmbient`, `ClearVehicleObjects`, `ServiceVehicle`, `GetVehicleState`) and Lua API test suite (`server/registry.lua`, `server/api.lua`, `tests/lua/api_test.lua`).
 - Fix: Removed `color-scheme: dark` from `ui/index.html` and `ui/css/app.css` to eliminate FiveM CEF `#121212` background canvas occlusion, and hardened unmount transparent display state.
 - Fix: Converted `ui/js/pan.js` and `ui/js/discovery.js` to UMD to eliminate FiveM CEF `SyntaxError: Unexpected token 'export'` and resolved `UVIM_Pan is not defined` error.
-- UI: Reconfigured NUI viewport into a centered tactical inspection device monitor (`min(84vw, 1080px)` by `min(84vh, 740px)`) with ambient backdrop blur, preventing full-screen takeover.
+- UI: Reconfigured NUI viewport into a centered tactical inspection device monitor (`min(84vw, 1080px)` by `min(84vh, 740px)`).
 - UI: Fixed vehicle stage coordinate offset to center vehicle underbody horizontally and vertically on inspection start.
+- UI: Made outer NUI root background 100% transparent without any backdrop filter or overlay, rendering the game world completely clear around the monitor window.
