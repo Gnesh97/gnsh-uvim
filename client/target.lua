@@ -51,7 +51,7 @@ local function registerQbTarget()
     if not hasQb then return end
 
     local opts = getInspectOptions()
-    local maxDist = 4.0
+    local maxDist = 5.0
 
     local qbOptions = {
         options = {
@@ -79,15 +79,25 @@ local function registerQbTarget()
         exports['qb-target']:AddGlobalVehicle(qbOptions)
     end)
 
-    -- Also add to vehicle chassis bones for 100% reliable raycast targeting
-    local bones = { 'chassis', 'chassis_dummy', 'bodyshell', 'wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr', 'exhaust' }
+    -- Register on ALL vehicle bones so pointing anywhere (doors, hood, trunk, wheels, chassis, windows) shows the option
+    local allVehicleBones = {
+        'chassis', 'chassis_dummy', 'chassis_Control', 'bodyshell',
+        'door_dside_f', 'door_dside_r', 'door_pside_f', 'door_pside_r',
+        'seat_dside_f', 'seat_pside_f', 'seat_dside_r', 'seat_pside_r', 'seat_r',
+        'bonnet', 'boot', 'engine', 'exhaust', 'overheat',
+        'wheel_lf', 'wheel_rf', 'wheel_lr', 'wheel_rr',
+        'suspension_lm', 'suspension_lr',
+        'windscreen', 'windscreen_f',
+        'window_lf', 'window_lr', 'window_rf', 'window_rr',
+        'platelight', 'attach_female', 'attach_male'
+    }
     local ok2, err2 = pcall(function()
-        exports['qb-target']:AddTargetBone(bones, qbOptions)
+        exports['qb-target']:AddTargetBone(allVehicleBones, qbOptions)
     end)
 
     if ok1 or ok2 then
         registeredQb = true
-        print("[UVIM Target] Successfully registered vehicle options with qb-target.")
+        print("[UVIM Target] Successfully registered vehicle options with qb-target on all vehicle surfaces.")
     else
         print("[UVIM Target] Failed to register with qb-target: " .. tostring(err1 or err2))
     end
@@ -99,7 +109,7 @@ local function registerOxTarget()
     if not hasOx then return end
 
     local opts = getInspectOptions()
-    local maxDist = 4.0
+    local maxDist = 5.0
 
     local ok, err = pcall(function()
         exports.ox_target:addGlobalVehicle({
