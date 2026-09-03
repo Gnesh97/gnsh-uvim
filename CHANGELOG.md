@@ -15,3 +15,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 5: Server-authoritative ambient generation with conservative player/unknown profiles and strict boundary checks (`server/generation.lua`).
 - Phase 6: Authoritative underbody registry with independent stores, no re-rolls, player placement, and removal (`server/registry.lua`).
 - Phase 7: Trusted vehicle ownership resolution and server API exports (`server/ownership.lua`, `server/api.lua`).
+- Phase 8: Safe JSON persistence, backup-first flush, corruption recovery, and TTL cleanup (`server/persistence.lua`, `server/main.lua`).
