@@ -1,0 +1,18 @@
+# Local agent and codebase index metadata
+.agents/
+.codex/
+.codebase-memory/
+
+# Build & dependencies
+build/
+node_modules/
+web/node_modules/
+web/dist/
+
+# Runtime and local environment files
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
