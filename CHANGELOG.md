@@ -40,3 +40,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feature: Added standalone UVIM Interaction Menu (`/uvim_menu` or `F6` hotkey) via `ox_lib` context menu as an instant alternative to target raycasting.
 - Fix: Corrected `qb-target/client.lua` vehicle raycasting where a ped-only line-of-sight check (`HasEntityClearLosToEntity`) was inappropriately setting `entityHit = nil` on vehicles.
 - UX: Removed in-world GTA help text notification (`[E] Tespit Edilen Parçayı Sök`) to keep the screen completely clean; removal is now handled via the ALT target eye-menu, the F6 menu, or direct NUI dismount.
+- Config: Reverted procedural ambient object spawn chances and category weights back to production defaults (%18 for NPC vehicles, %6 for player-owned vehicles).
