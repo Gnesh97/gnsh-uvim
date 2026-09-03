@@ -34,3 +34,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Debug: Added `/uvim_reset` command to quickly clear and re-roll ambient objects on the nearest vehicle during testing.
 - UI: Redesigned the examination modal into a vertical Swiss/Shadcn card layout with dynamic category badge, chassis location, and clean typography. Fixed CSS `flex-direction: column` typo.
 - UX: Added direct removal action (`[SPACE]` / button) right inside the examination card, and added in-world help prompt (`[E] Sök`) when the mirror is closed.
+- Feature: Added ALT target eye-menu integration (`client/target.lua`) for `qb-target` and `ox_target` (`Config.Target` in `config/shared.lua`). Players can now start inspection ("Araç Altını İncele") and remove detected objects ("Tespit Edilen Parçayı Sök") directly from the ALT menu.

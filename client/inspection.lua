@@ -16,7 +16,7 @@ function UVIM.Inspection.isActive()
     return state == 'open' or state == 'animating' or state == 'requesting'
 end
 
-function UVIM.Inspection.requestStart()
+function UVIM.Inspection.requestStart(targetVehicle)
     if UVIM.Inspection.isActive() then
         return false, 'already_active'
     end
@@ -26,7 +26,20 @@ function UVIM.Inspection.requestStart()
         return false, 'invalid_player_state'
     end
 
-    local vehicle = UVIM.Vehicle.findNearestEligible(Config.StartDistance or 3.0)
+    local vehicle = targetVehicle
+    if not vehicle or vehicle == 0 or not DoesEntityExist(vehicle) then
+        vehicle = UVIM.Vehicle.findNearestEligible(Config.StartDistance or 3.0)
+    else
+        if not UVIM.Vehicle.isEligible(vehicle) then
+            return false, 'ineligible_vehicle'
+        end
+        local pCoords = GetEntityCoords(ped)
+        local vCoords = GetEntityCoords(vehicle)
+        if #(pCoords - vCoords) > ((Config.StartDistance or 3.0) + 1.5) then
+            return false, 'too_far'
+        end
+    end
+
     if not vehicle or vehicle == 0 then
         return false, 'no_eligible_vehicle'
     end

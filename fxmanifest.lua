@@ -21,8 +21,14 @@ client_scripts {
     'client/inspection.lua',
     'client/placement.lua',
     'client/removal.lua',
+    'client/target.lua',
     'client/debug.lua',
     'client/main.lua'
+}
+
+optional_dependencies {
+    'qb-target',
+    'ox_target'
 }
 
 server_scripts {

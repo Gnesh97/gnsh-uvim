@@ -77,6 +77,13 @@ Config.ToolCheck = {
 
 Config.InspectionPropModel = nil
 
+Config.Target = {
+    enabled = true,
+    type = 'auto', -- 'auto' (ox_target veya qb-target algılar), 'qb-target', 'ox_target', veya 'none'
+    inspectLabel = 'Araç Altını İncele (UVIM)',
+    removeLabel = 'Tespit Edilen Parçayı Sök (UVIM)'
+}
+
 Config.Debug = {
     enabled = true
 }
