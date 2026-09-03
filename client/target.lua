@@ -199,3 +199,51 @@ RegisterCommand('uvim_target_debug', function()
         print("[UVIM Target Debug] No vehicle found within 5.0m.")
     end
 end, false)
+
+-- Direct Interaction Menu (Works via F6 key or /uvim_menu command)
+local function openUvimMenu()
+    local veh = UVIM.Vehicle.findNearestEligible(4.5)
+    if not veh or veh == 0 then
+        TriggerEvent('QBCore:Notify', 'Yakında uygun araç bulunamadı.', 'error')
+        return
+    end
+
+    local hasAuth = (UVIM.Removal and UVIM.Removal.getAuth() ~= nil)
+
+    if GetResourceState('ox_lib') == 'started' and exports.ox_lib then
+        exports.ox_lib:registerContext({
+            id = 'uvim_interaction_menu',
+            title = 'UVIM - Araç Teftiş Menüsü',
+            options = {
+                {
+                    title = '🔍 Araç Altını İncele',
+                    description = 'Ayna ve teftiş kamerasını başlatır',
+                    icon = 'magnifying-glass',
+                    onSelect = function()
+                        UVIM.Inspection.requestStart(veh)
+                    end
+                },
+                {
+                    title = '🔧 Tespit Edilen Parçayı Sök',
+                    description = hasAuth and 'İncelenmiş parçayı araçtan söker' or 'Henüz incelenip sökülecek parça tespit edilmedi',
+                    icon = 'wrench',
+                    disabled = not hasAuth,
+                    onSelect = function()
+                        UVIM.Removal.startRemoval(veh)
+                    end
+                }
+            }
+        })
+        exports.ox_lib:showContext('uvim_interaction_menu')
+    else
+        if hasAuth then
+            UVIM.Removal.startRemoval(veh)
+        else
+            UVIM.Inspection.requestStart(veh)
+        end
+    end
+end
+
+RegisterCommand('uvim_menu', openUvimMenu, false)
+RegisterKeyMapping('uvim_menu', 'UVIM Araç Teftiş Menüsü', 'keyboard', 'F6')
+

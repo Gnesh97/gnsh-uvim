@@ -37,3 +37,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Feature: Added ALT target eye-menu integration (`client/target.lua`) for `qb-target` and `ox_target` (`Config.Target` in `config/shared.lua`). Players can now start inspection ("Araç Altını İncele") and remove detected objects ("Tespit Edilen Parçayı Sök") directly from the ALT menu.
 - Fix: Resolved target registration conflict where `ox_target` presence caused early return; added dual registration (`AddGlobalVehicle` + `AddTargetBone`) for `qb-target`, retry hooks, and `/uvim_target_debug` diagnostic command.
 - Improvement: Registered UVIM options across all 32 vehicle bones in `qb-target` (doors, hood, trunk, wheels, chassis, windows) and increased distance to 5.0m so looking anywhere at the vehicle activates the target options.
+- Feature: Added standalone UVIM Interaction Menu (`/uvim_menu` or `F6` hotkey) via `ox_lib` context menu as an instant alternative to target raycasting.
+- Fix: Corrected `qb-target/client.lua` vehicle raycasting where a ped-only line-of-sight check (`HasEntityClearLosToEntity`) was inappropriately setting `entityHit = nil` on vehicles.
