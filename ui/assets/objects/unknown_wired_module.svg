@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="100%" height="100%">
+  <!-- Silicone sealed black module -->
+  <rect x="24" y="26" width="32" height="28" rx="4" fill="#171513" stroke="#44403c" stroke-width="2"/>
+  <!-- Heat shrink wire exit -->
+  <rect x="20" y="34" width="6" height="12" fill="#292524" stroke="#57534e" stroke-width="1"/>
+  <!-- Spliced wires leading out -->
+  <path d="M 20,38 Q 10,34 6,24" stroke="#57534e" stroke-width="2" fill="none"/>
+  <path d="M 20,42 Q 12,46 6,56" stroke="#78716c" stroke-width="2" fill="none"/>
+  <!-- Black silicone bead seam -->
+  <ellipse cx="40" cy="27" rx="12" ry="2" fill="#24211e"/>
+</svg>

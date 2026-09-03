@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="chassis-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0c0a09" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="metal-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="50%" stop-color="#44403c"/>
+      <stop offset="100%" stop-color="#292524"/>
+    </linearGradient>
+    <linearGradient id="exhaust-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78716c"/>
+      <stop offset="30%" stop-color="#57534e"/>
+      <stop offset="100%" stop-color="#44403c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Underbody Shell -->
+  <path d="M 240 100 C 350 70 650 70 760 100 C 820 120 860 220 860 380 C 830 390 820 480 860 520 C 870 700 870 1200 860 1380 C 830 1400 820 1500 860 1540 C 840 1680 780 1740 700 1760 C 500 1780 500 1780 300 1760 C 220 1740 160 1680 140 1540 C 180 1500 170 1400 140 1380 C 130 1200 130 700 140 520 C 180 480 170 390 140 380 C 140 220 180 120 240 100 Z" fill="url(#chassis-ambient)" stroke="#44403c" stroke-width="3"/>
+
+  <!-- Wheel Wells & Tires (Chassis Cutouts) -->
+  <!-- Front Left -->
+  <rect x="90" y="260" width="80" height="200" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <!-- Front Right -->
+  <rect x="830" y="260" width="80" height="200" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <!-- Rear Left -->
+  <rect x="90" y="1360" width="80" height="200" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <!-- Rear Right -->
+  <rect x="830" y="1360" width="80" height="200" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+
+  <!-- Front Subframe & Engine Skid Plate -->
+  <rect x="280" y="140" width="440" height="340" rx="16" fill="#1c1917" stroke="#57534e" stroke-width="2.5"/>
+  <line x1="300" y1="200" x2="700" y2="200" stroke="#292524" stroke-width="2"/>
+  <line x1="300" y1="260" x2="700" y2="260" stroke="#292524" stroke-width="2"/>
+  <line x1="300" y1="320" x2="700" y2="320" stroke="#292524" stroke-width="2"/>
+  <circle cx="500" cy="380" r="14" fill="#09090b" stroke="#78716c" stroke-width="2"/>
+
+  <!-- Front Suspension Arms -->
+  <path d="M 170 360 L 280 340 L 280 400 Z" fill="#292524" stroke="#44403c" stroke-width="2"/>
+  <path d="M 830 360 L 720 340 L 720 400 Z" fill="#292524" stroke="#44403c" stroke-width="2"/>
+
+  <!-- Central Chassis Rails (Floorpan Stiffeners) -->
+  <rect x="250" y="480" width="30" height="880" fill="url(#metal-sheen)" stroke="#57534e" stroke-width="1.5"/>
+  <rect x="720" y="480" width="30" height="880" fill="url(#metal-sheen)" stroke="#57534e" stroke-width="1.5"/>
+
+  <!-- Central Exhaust Tunnel -->
+  <rect x="440" y="480" width="120" height="880" fill="#141211" stroke="#292524" stroke-width="1.5"/>
+  <path d="M 490 440 L 490 1200 Q 490 1350 430 1480 L 430 1660" fill="none" stroke="url(#exhaust-glow)" stroke-width="22" stroke-linecap="round"/>
+  <!-- Catalytic Converter & Resonator -->
+  <rect x="465" y="580" width="50" height="120" rx="8" fill="#57534e" stroke="#78716c" stroke-width="2"/>
+  <rect x="465" y="940" width="50" height="160" rx="8" fill="#44403c" stroke="#57534e" stroke-width="2"/>
+
+  <!-- Fuel Tank (Mid-Rear Lateral) -->
+  <rect x="300" y="1120" width="400" height="220" rx="20" fill="#201d1a" stroke="#44403c" stroke-width="2.5"/>
+  <!-- Fuel tank straps -->
+  <line x1="360" y1="1120" x2="360" y2="1340" stroke="#78716c" stroke-width="4"/>
+  <line x1="640" y1="1120" x2="640" y2="1340" stroke="#78716c" stroke-width="4"/>
+
+  <!-- Rear Subframe & Suspension -->
+  <rect x="260" y="1360" width="480" height="180" rx="12" fill="#181614" stroke="#44403c" stroke-width="2"/>
+  <path d="M 170 1460 L 260 1430 L 260 1490 Z" fill="#292524" stroke="#44403c" stroke-width="2"/>
+  <path d="M 830 1460 L 740 1430 L 740 1490 Z" fill="#292524" stroke="#44403c" stroke-width="2"/>
+
+  <!-- Rear Muffler -->
+  <rect x="360" y="1560" width="140" height="120" rx="14" fill="#3a3633" stroke="#78716c" stroke-width="2"/>
+  <line x1="430" y1="1680" x2="430" y2="1750" stroke="#a8a29e" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Technical Schematic Lines (Swiss Modernist touches) -->
+  <g stroke="#44403c" stroke-width="1" stroke-dasharray="6,6" opacity="0.4">
+    <line x1="500" y1="60" x2="500" y2="1760"/>
+    <line x1="100" y1="900" x2="900" y2="900"/>
+  </g>
+  <text x="500" y="890" fill="#78716c" font-family="'IBM Plex Sans', monospace" font-size="14" font-weight="500" text-anchor="middle" letter-spacing="4" opacity="0.5">CHASSIS PLATFORM // SEDAN-STD-01</text>
+</svg>

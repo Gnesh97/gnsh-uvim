@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="suv-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0c0a09" stop-opacity="0.99"/>
+    </radialGradient>
+    <linearGradient id="suv-steel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="50%" stop-color="#57534e"/>
+      <stop offset="100%" stop-color="#292524"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Body Outline -->
+  <path d="M 220 80 C 350 50 650 50 780 80 C 850 110 880 200 880 380 C 850 400 840 480 880 520 C 890 700 890 1220 880 1400 C 850 1420 840 1500 880 1540 C 860 1700 780 1760 700 1770 C 500 1780 500 1780 300 1770 C 220 1760 140 1700 120 1540 C 160 1500 150 1420 120 1400 C 110 1220 110 700 120 520 C 160 480 150 400 120 380 C 120 200 150 110 220 80 Z" fill="url(#suv-ambient)" stroke="#57534e" stroke-width="3.5"/>
+
+  <!-- Tires & Wheel Arches -->
+  <rect x="70" y="240" width="100" height="230" rx="12" fill="#09090b" stroke="#44403c" stroke-width="2.5"/>
+  <rect x="830" y="240" width="100" height="230" rx="12" fill="#09090b" stroke="#44403c" stroke-width="2.5"/>
+  <rect x="70" y="1360" width="100" height="230" rx="12" fill="#09090b" stroke="#44403c" stroke-width="2.5"/>
+  <rect x="830" y="1360" width="100" height="230" rx="12" fill="#09090b" stroke="#44403c" stroke-width="2.5"/>
+
+  <!-- Heavy Ladder Frame Section (Left & Right) -->
+  <rect x="220" y="120" width="45" height="1580" rx="6" fill="url(#suv-steel)" stroke="#78716c" stroke-width="2"/>
+  <rect x="735" y="120" width="45" height="1580" rx="6" fill="url(#suv-steel)" stroke="#78716c" stroke-width="2"/>
+
+  <!-- Crossmembers -->
+  <rect x="220" y="200" width="560" height="40" fill="#292524" stroke="#57534e" stroke-width="2"/>
+  <rect x="220" y="520" width="560" height="35" fill="#292524" stroke="#57534e" stroke-width="2"/>
+  <rect x="220" y="960" width="560" height="35" fill="#292524" stroke="#57534e" stroke-width="2"/>
+  <rect x="220" y="1340" width="560" height="40" fill="#292524" stroke="#57534e" stroke-width="2"/>
+  <rect x="220" y="1680" width="560" height="40" fill="#292524" stroke="#57534e" stroke-width="2"/>
+
+  <!-- Front Heavy Skidplate & Transmission -->
+  <rect x="280" y="160" width="440" height="340" rx="14" fill="#201d1a" stroke="#78716c" stroke-width="3"/>
+  <circle cx="500" cy="320" r="26" fill="#141211" stroke="#a8a29e" stroke-width="2"/>
+
+  <!-- Transfer Case & 4WD Driveshaft -->
+  <rect x="460" y="540" width="80" height="100" rx="8" fill="#3a3633" stroke="#78716c" stroke-width="2"/>
+  <!-- Front Driveshaft -->
+  <line x1="480" y1="540" x2="480" y2="340" stroke="#78716c" stroke-width="16" stroke-linecap="round"/>
+  <!-- Rear Driveshaft -->
+  <line x1="500" y1="640" x2="500" y2="1420" stroke="#78716c" stroke-width="22" stroke-linecap="round"/>
+  <!-- U-Joints -->
+  <circle cx="500" cy="650" r="14" fill="#1c1917" stroke="#a8a29e" stroke-width="2"/>
+  <circle cx="500" cy="1410" r="14" fill="#1c1917" stroke="#a8a29e" stroke-width="2"/>
+
+  <!-- Rear Differential (Pumpkin) & Solid Axle -->
+  <line x1="170" y1="1470" x2="830" y2="1470" stroke="#44403c" stroke-width="32"/>
+  <circle cx="500" cy="1470" r="46" fill="#292524" stroke="#78716c" stroke-width="3.5"/>
+  <circle cx="500" cy="1470" r="24" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+
+  <!-- Protected Heavy Fuel Tank -->
+  <rect x="275" y="700" width="180" height="480" rx="16" fill="#1c1917" stroke="#57534e" stroke-width="2.5"/>
+  <line x1="275" y1="820" x2="455" y2="820" stroke="#78716c" stroke-width="3"/>
+  <line x1="275" y1="1020" x2="455" y2="1020" stroke="#78716c" stroke-width="3"/>
+
+  <!-- Side-Routed Exhaust -->
+  <path d="M 540 480 L 580 720 L 580 1320 L 660 1440 L 660 1660" fill="none" stroke="#57534e" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Spare Wheel Mounted Under Rear Bed -->
+  <circle cx="500" cy="1620" r="64" fill="#09090b" stroke="#44403c" stroke-width="3" stroke-dasharray="10,6"/>
+
+  <text x="500" y="900" fill="#78716c" font-family="'IBM Plex Sans', monospace" font-size="14" font-weight="500" text-anchor="middle" letter-spacing="4" opacity="0.5">HEAVY PLATFORM // SUV-4WD-RUGGED</text>
+</svg>

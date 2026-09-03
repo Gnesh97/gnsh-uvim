@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="100%" height="100%">
+  <!-- Cylindrical container with threaded end cap -->
+  <rect x="18" y="30" width="44" height="20" rx="6" fill="#201d1a" stroke="#44403c" stroke-width="2"/>
+  <rect x="58" y="28" width="8" height="24" rx="2" fill="#332f2b" stroke="#57534e" stroke-width="1.5"/>
+  <!-- Heavy zip ties around body -->
+  <rect x="28" y="26" width="4" height="28" fill="#141211" stroke="#78716c" stroke-width="1"/>
+  <rect x="46" y="26" width="4" height="28" fill="#141211" stroke="#78716c" stroke-width="1"/>
+</svg>

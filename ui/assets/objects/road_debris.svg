@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="100%" height="100%">
+  <!-- Jagged asphalt chunk wedged in subframe -->
+  <polygon points="18,32 34,16 62,22 68,48 48,64 24,58 14,44" fill="#38332f" stroke="#57534e" stroke-width="2"/>
+  <polygon points="26,34 38,24 54,28 44,46 28,42" fill="#292524" opacity="0.6"/>
+  <circle cx="32" cy="48" r="2" fill="#78716c"/>
+  <circle cx="56" cy="38" r="1.5" fill="#78716c"/>
+</svg>

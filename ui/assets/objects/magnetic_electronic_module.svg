@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="100%" height="100%">
+  <!-- Strong neodymium magnetic base plates -->
+  <rect x="22" y="24" width="36" height="32" rx="3" fill="#141211" stroke="#44403c" stroke-width="2"/>
+  <rect x="18" y="28" width="6" height="24" rx="2" fill="#3a3633" stroke="#78716c" stroke-width="1.5"/>
+  <rect x="56" y="28" width="6" height="24" rx="2" fill="#3a3633" stroke="#78716c" stroke-width="1.5"/>
+  <!-- Sealed housing -->
+  <rect x="26" y="28" width="28" height="24" rx="2" fill="#201d1a" stroke="#292524" stroke-width="1"/>
+  <!-- Status pinhole aperture -->
+  <circle cx="34" cy="36" r="1.5" fill="#09090b" stroke="#57534e" stroke-width="1"/>
+  <!-- Small stub antenna -->
+  <line x1="50" y1="24" x2="54" y2="12" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="54" cy="12" r="1.5" fill="#a8a29e"/>
+</svg>

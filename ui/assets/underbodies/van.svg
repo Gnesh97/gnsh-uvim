@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="van-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#171513" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0c0a09" stop-opacity="0.99"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Boxy Van Silhouette -->
+  <path d="M 220 80 L 780 80 C 840 90 870 180 870 340 C 850 360 840 440 870 480 L 870 1440 C 840 1460 840 1540 870 1580 C 870 1720 820 1760 760 1770 L 240 1770 C 180 1760 130 1720 130 1580 C 160 1540 160 1460 130 1440 L 130 480 C 160 440 150 360 130 340 C 130 180 160 90 220 80 Z" fill="url(#van-ambient)" stroke="#44403c" stroke-width="3"/>
+
+  <!-- Tires -->
+  <rect x="80" y="260" width="85" height="210" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <rect x="835" y="260" width="85" height="210" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <rect x="80" y="1400" width="85" height="210" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+  <rect x="835" y="1400" width="85" height="210" rx="10" fill="#09090b" stroke="#292524" stroke-width="2"/>
+
+  <!-- Corrugated Cargo Floor Ribs -->
+  <g stroke="#292524" stroke-width="3">
+    <line x1="200" y1="560" x2="800" y2="560"/>
+    <line x1="200" y1="640" x2="800" y2="640"/>
+    <line x1="200" y1="720" x2="800" y2="720"/>
+    <line x1="200" y1="800" x2="800" y2="800"/>
+    <line x1="200" y1="880" x2="800" y2="880"/>
+    <line x1="200" y1="960" x2="800" y2="960"/>
+    <line x1="200" y1="1040" x2="800" y2="1040"/>
+    <line x1="200" y1="1120" x2="800" y2="1120"/>
+    <line x1="200" y1="1200" x2="800" y2="1200"/>
+    <line x1="200" y1="1280" x2="800" y2="1280"/>
+    <line x1="200" y1="1360" x2="800" y2="1360"/>
+  </g>
+
+  <!-- Side Saddle Long Range Fuel Tank (Driver side) -->
+  <rect x="180" y="680" width="160" height="520" rx="12" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <line x1="180" y1="800" x2="340" y2="800" stroke="#78716c" stroke-width="3"/>
+  <line x1="180" y1="1040" x2="340" y2="1040" stroke="#78716c" stroke-width="3"/>
+
+  <!-- Straight Exhaust Line with Intermediate Resonator -->
+  <path d="M 520 420 L 520 1480 L 460 1620 L 460 1760" fill="none" stroke="#57534e" stroke-width="18" stroke-linecap="round"/>
+  <rect x="495" y="660" width="50" height="180" rx="8" fill="#3a3633" stroke="#78716c" stroke-width="2"/>
+  <rect x="495" y="1180" width="50" height="160" rx="8" fill="#3a3633" stroke="#78716c" stroke-width="2"/>
+
+  <!-- Rear Heavy Leaf Springs -->
+  <rect x="220" y="1320" width="16" height="340" fill="#44403c" stroke="#78716c" stroke-width="2"/>
+  <rect x="764" y="1320" width="16" height="340" fill="#44403c" stroke="#78716c" stroke-width="2"/>
+  <line x1="165" y1="1505" x2="835" y2="1505" stroke="#292524" stroke-width="24"/>
+
+  <text x="500" y="900" fill="#78716c" font-family="'IBM Plex Sans', monospace" font-size="14" font-weight="500" text-anchor="middle" letter-spacing="4" opacity="0.5">COMMERCIAL CHASSIS // CARGO-VAN-LONG</text>
+</svg>

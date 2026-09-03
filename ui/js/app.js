@@ -1,0 +1,253 @@
+(function() {
+  const rootEl = document.getElementById('uvim-root');
+  const stageEl = document.getElementById('underbody-stage');
+
+  let isOpen = false;
+  let rafId = null;
+  let lastTimestamp = 0;
+
+  let zoom = 1.0;
+  const zoomLevels = [1.0, 1.5, 2.0];
+
+  let pan = { x: 0, y: 0 };
+  let velocity = { vx: 0, vy: 0 };
+  let mouseScreen = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+  let currentObjects = [];
+  let discoveryStates = {};
+  let candidateInstanceId = null;
+
+  function getParentResourceNameSafe() {
+    if (typeof GetParentResourceName === 'function') {
+      return GetParentResourceName();
+    }
+    return 'uvim';
+  }
+
+  function postNui(event, data = {}) {
+    return fetch(`https://${getParentResourceNameSafe()}/${event}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+      body: JSON.stringify(data)
+    }).then(res => res.json()).catch(err => {
+      console.warn(`[UVIM NUI] Fetch failed for ${event}:`, err);
+      return { ok: false };
+    });
+  }
+
+  function getStageBounds() {
+    const stageW = 1000;
+    const stageH = 1800;
+    const vpW = window.innerWidth;
+    const vpH = window.innerHeight;
+
+    const scaledW = stageW * zoom;
+    const scaledH = stageH * zoom;
+
+    // Center offset or clamp boundary
+    const minX = Math.min(0, vpW - scaledW);
+    const maxX = 0;
+    const minY = Math.min(0, vpH - scaledH);
+    const maxY = 0;
+
+    return { minX, maxX, minY, maxY, scaledW, scaledH, vpW, vpH };
+  }
+
+  function startInspection(payload) {
+    isOpen = true;
+    zoom = 1.0;
+    pan = { x: 0, y: 0 };
+    velocity = { vx: 0, vy: 0 };
+    discoveryStates = {};
+    candidateInstanceId = null;
+    currentObjects = payload.objects || [];
+
+    currentObjects.forEach(obj => {
+      discoveryStates[obj.instanceId] = {
+        elapsedMs: 0,
+        discovered: false
+      };
+    });
+
+    UVIM_Render.mountInspection(payload);
+    UVIM_Render.setZoomLabel(zoom);
+
+    // Center stage initially
+    const bounds = getStageBounds();
+    pan.x = (bounds.vpW - bounds.scaledW) / 2;
+    pan.y = (bounds.vpH - bounds.scaledH) / 2;
+
+    mouseScreen.x = bounds.vpW / 2;
+    mouseScreen.y = bounds.vpH / 2;
+    updateLensPosition(mouseScreen.x, mouseScreen.y);
+
+    lastTimestamp = performance.now();
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function stopInspection() {
+    isOpen = false;
+    cancelAnimationFrame(rafId);
+    UVIM_Render.unmountInspection();
+  }
+
+  function updateLensPosition(x, y) {
+    if (!rootEl) return;
+    rootEl.style.setProperty('--mouse-x', `${x}px`);
+    rootEl.style.setProperty('--mouse-y', `${y}px`);
+  }
+
+  function loop(timestamp) {
+    if (!isOpen) return;
+
+    const deltaMs = Math.min(100, timestamp - lastTimestamp);
+    lastTimestamp = timestamp;
+    const deltaSec = deltaMs / 1000;
+
+    // Update pan based on velocity (if not examining card)
+    if (!UVIM_Render.isExaminationOpen()) {
+      pan.x += velocity.vx * deltaSec;
+      pan.y += velocity.vy * deltaSec;
+
+      const bounds = getStageBounds();
+      // If stage is smaller than viewport, keep centered; otherwise clamp
+      if (bounds.scaledW <= bounds.vpW) {
+        pan.x = (bounds.vpW - bounds.scaledW) / 2;
+      } else {
+        pan.x = Math.max(bounds.minX, Math.min(bounds.maxX, pan.x));
+      }
+
+      if (bounds.scaledH <= bounds.vpH) {
+        pan.y = (bounds.vpH - bounds.scaledH) / 2;
+      } else {
+        pan.y = Math.max(bounds.minY, Math.min(bounds.maxY, pan.y));
+      }
+
+      // Apply transform to stage
+      if (stageEl) {
+        stageEl.style.transform = `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`;
+      }
+
+      // Perform discovery checks on rendered objects
+      checkDiscovery(deltaMs);
+    }
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function checkDiscovery(deltaMs) {
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    const lens = { x: mouseScreen.x, y: mouseScreen.y, radius: 260 };
+
+    let nearestDiscoveredCandidate = null;
+    let shortestDist = Infinity;
+
+    const objectEls = document.querySelectorAll('.underbody-object');
+    objectEls.forEach(el => {
+      const id = el.dataset.instanceId;
+      if (!id) return;
+
+      const state = discoveryStates[id] || { elapsedMs: 0, discovered: false };
+      const rect = el.getBoundingClientRect();
+      const isClear = UVIM_Discovery.isDiscoverable(rect, lens, viewport);
+
+      const nextState = UVIM_Discovery.advanceDiscovery(state, isClear, deltaMs, 1200);
+      discoveryStates[id] = nextState;
+
+      if (nextState.discovered && isClear) {
+        const center = { x: (rect.left + rect.right) / 2, y: (rect.top + rect.bottom) / 2 };
+        const d = UVIM_Discovery.distance(center, lens);
+        if (d < shortestDist) {
+          shortestDist = d;
+          nearestDiscoveredCandidate = id;
+        }
+      }
+    });
+
+    candidateInstanceId = nearestDiscoveredCandidate;
+
+    if (candidateInstanceId && !UVIM_Render.isExaminationOpen()) {
+      UVIM_Render.showExaminePrompt();
+    } else {
+      UVIM_Render.hideExaminePrompt();
+    }
+  }
+
+  // Pointer Movement
+  window.addEventListener('mousemove', e => {
+    if (!isOpen) return;
+    mouseScreen.x = e.clientX;
+    mouseScreen.y = e.clientY;
+    updateLensPosition(e.clientX, e.clientY);
+
+    const norm = UVIM_Pan.normalizedPointer(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
+    // Invert pan: moving pointer right pans stage left to inspect right area
+    velocity = UVIM_Pan.velocityFromPointer(-norm.x, -norm.y, 0.15, 420 * zoom);
+  });
+
+  // Mouse Wheel Zoom
+  window.addEventListener('wheel', e => {
+    if (!isOpen) return;
+    e.preventDefault();
+
+    const nextZ = UVIM_Pan.nextZoom(zoom, e.deltaY, zoomLevels);
+    if (nextZ !== zoom) {
+      zoom = nextZ;
+      UVIM_Render.setZoomLabel(zoom);
+
+      // Re-normalize pan into new bounds
+      const bounds = getStageBounds();
+      pan = UVIM_Pan.clampPan(pan, bounds);
+    }
+  }, { passive: false });
+
+  // Keyboard Shortcuts
+  window.addEventListener('keydown', e => {
+    if (!isOpen) return;
+
+    if (e.key === 'Escape') {
+      if (UVIM_Render.isExaminationOpen()) {
+        UVIM_Render.hideExamination();
+      } else {
+        stopInspection();
+        postNui('closeInspection', {});
+      }
+    } else if (e.key === 'e' || e.key === 'E') {
+      if (UVIM_Render.isExaminationOpen()) {
+        UVIM_Render.hideExamination();
+      } else if (candidateInstanceId) {
+        postNui('examineObject', { instanceId: candidateInstanceId }).then(res => {
+          if (res && res.ok && res.examination) {
+            UVIM_Render.showExamination(res.examination, candidateInstanceId);
+          }
+        });
+      }
+    }
+  });
+
+  // NUI Message Bridge from FiveM
+  window.addEventListener('message', e => {
+    const item = e.data;
+    if (!item) return;
+
+    if (item.action === 'openInspection') {
+      startInspection(item);
+    } else if (item.action === 'closeInspection') {
+      stopInspection();
+    }
+  });
+
+  // Zoom Button Clicks
+  document.querySelectorAll('.zoom-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetZoom = parseFloat(btn.dataset.zoom);
+      if (targetZoom && targetZoom !== zoom) {
+        zoom = targetZoom;
+        UVIM_Render.setZoomLabel(zoom);
+        const bounds = getStageBounds();
+        pan = UVIM_Pan.clampPan(pan, bounds);
+      }
+    });
+  });
+})();

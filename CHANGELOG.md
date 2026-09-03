@@ -18,3 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 8: Safe JSON persistence, backup-first flush, corruption recovery, and TTL cleanup (`server/persistence.lua`, `server/main.lua`).
 - Phase 9: Security rate limits, active inspection sessions, single-use removal tokens, and placement authorizations (`server/security.lua`).
 - Phase 10: Client inspection lifecycle state machine, 250ms monitor loop, animation handling, post-inspection removal, and placement flow (`client/inspection.lua`, `client/animation.lua`, `client/nui.lua`, `client/removal.lua`, `client/placement.lua`, `client/debug.lua`, `client/main.lua`).
+- Phase 11: Swiss & Shadcn modernist inspection-camera NUI, CRT/lens overlays, 5 underbody SVGs, and 12 object SVGs (`ui/index.html`, `ui/css/app.css`, `ui/js/render.js`, `ui/assets/`).
+- Phase 12: Pointer-lock-free smooth pan controller, axis velocity curves, bounds clamping, and mouse-wheel zoom cycling (`ui/js/pan.js`, `tests/nui/pan.test.mjs`).
+- Phase 13: Manual discovery engine, lens illumination clear-view tracking, and examination card UI (`ui/js/discovery.js`, `tests/nui/discovery.test.mjs`, `ui/js/app.js`).

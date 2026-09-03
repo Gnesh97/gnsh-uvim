@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="truck-ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.99"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Truck Outline (Cab + Open Bed Frame) -->
+  <path d="M 200 60 L 800 60 C 850 70 880 180 880 340 C 850 360 840 440 880 480 L 880 680 L 860 680 L 860 1440 C 830 1460 830 1540 860 1580 L 860 1760 L 140 1760 L 140 1580 C 170 1540 170 1460 140 1440 L 140 680 L 120 680 L 120 480 C 160 440 150 360 120 340 C 120 180 150 70 200 60 Z" fill="url(#truck-ambient)" stroke="#57534e" stroke-width="3"/>
+
+  <!-- Heavy Truck Dual Tires Rear -->
+  <rect x="50" y="1380" width="90" height="240" rx="10" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+  <rect x="860" y="1380" width="90" height="240" rx="10" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+  <!-- Front Tires -->
+  <rect x="60" y="250" width="80" height="210" rx="10" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+  <rect x="860" y="250" width="80" height="210" rx="10" fill="#09090b" stroke="#44403c" stroke-width="2"/>
+
+  <!-- Prominent Twin C-Channel Ladder Rails -->
+  <rect x="250" y="80" width="50" height="1660" rx="4" fill="#292524" stroke="#78716c" stroke-width="2.5"/>
+  <rect x="700" y="80" width="50" height="1660" rx="4" fill="#292524" stroke="#78716c" stroke-width="2.5"/>
+
+  <!-- Gusseted Crossmembers -->
+  <rect x="250" y="180" width="500" height="40" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <rect x="250" y="480" width="500" height="35" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <rect x="250" y="880" width="500" height="35" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <rect x="250" y="1280" width="500" height="40" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <rect x="250" y="1680" width="500" height="45" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+
+  <!-- Heavy Duty Transmission & Massive Driveshaft -->
+  <rect x="440" y="320" width="120" height="220" rx="12" fill="#292524" stroke="#78716c" stroke-width="2"/>
+  <line x1="500" y1="540" x2="500" y2="1500" stroke="#78716c" stroke-width="28" stroke-linecap="round"/>
+  <!-- Center Carrier Bearing -->
+  <rect x="470" y="940" width="60" height="40" rx="6" fill="#141211" stroke="#a8a29e" stroke-width="2"/>
+
+  <!-- Heavy Rear Axle & Differential -->
+  <line x1="140" y1="1500" x2="860" y2="1500" stroke="#3a3633" stroke-width="36"/>
+  <circle cx="500" cy="1500" r="54" fill="#292524" stroke="#a8a29e" stroke-width="4"/>
+
+  <!-- Oversized Cylindrical Dual Fuel Tanks -->
+  <rect x="150" y="680" width="90" height="480" rx="30" fill="#1c1917" stroke="#57534e" stroke-width="2.5"/>
+  <rect x="760" y="680" width="90" height="480" rx="30" fill="#1c1917" stroke="#57534e" stroke-width="2.5"/>
+
+  <text x="500" y="900" fill="#78716c" font-family="'IBM Plex Sans', monospace" font-size="14" font-weight="500" text-anchor="middle" letter-spacing="4" opacity="0.5">HEAVY INDUSTRIAL // TRUCK-LADDER-FRAME</text>
+</svg>

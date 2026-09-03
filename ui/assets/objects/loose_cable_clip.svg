@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="100%" height="100%">
+  <!-- Harness loom loop hanging with loose clip -->
+  <path d="M 12,24 Q 40,68 68,24" stroke="#1c1917" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M 12,24 Q 40,68 68,24" stroke="#44403c" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
+  <!-- White/nylon retainer clip dangling -->
+  <rect x="34" y="44" width="12" height="18" rx="2" fill="#78716c" stroke="#a8a29e" stroke-width="1.5"/>
+  <circle cx="40" cy="58" r="2.5" fill="#1c1917"/>
+</svg>
