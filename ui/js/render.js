@@ -8,11 +8,27 @@
   const examinationCard = document.getElementById('examination-card');
   const examIdEl = document.getElementById('exam-id');
   const examHeadingEl = document.getElementById('exam-heading');
+  const examBadgeEl = document.getElementById('exam-badge');
+  const examSlotEl = document.getElementById('exam-slot');
   const examBodyEl = document.getElementById('exam-body');
   const examWarningEl = document.getElementById('exam-warning');
+  const btnDismountRemove = document.getElementById('btn-dismount-remove');
+  const btnCloseExam = document.getElementById('btn-close-exam');
   const zoomBtns = document.querySelectorAll('.zoom-btn');
 
   let clockInterval = null;
+
+  const slotLabels = {
+    'front_left': 'FRONT-LEFT AXLE AREA',
+    'front_center': 'FRONT RADIATOR SUBFRAME',
+    'front_right': 'FRONT-RIGHT AXLE AREA',
+    'mid_left': 'LEFT CHASSIS RAIL / ROCKER',
+    'mid_center': 'TRANSMISSION & DRIVESHAFT TUNNEL',
+    'mid_right': 'RIGHT CHASSIS RAIL / ROCKER',
+    'rear_left': 'REAR-LEFT SUSPENSION',
+    'rear_center': 'REAR DIFFERENTIAL & EXHAUST',
+    'rear_right': 'REAR-RIGHT SUSPENSION'
+  };
 
   function updateClock() {
     if (!hudClock) return;
@@ -95,7 +111,7 @@
     }
   }
 
-  function showExamination(payload, instanceId) {
+  function showExamination(payload, instanceId, meta = {}) {
     if (!examinationCard) return;
 
     if (examIdEl && instanceId) {
@@ -104,6 +120,19 @@
 
     if (examHeadingEl) {
       examHeadingEl.textContent = payload.heading || 'EXAMINATION';
+    }
+
+    // Category badge
+    const cat = (meta.category || 'common').toLowerCase();
+    if (examBadgeEl) {
+      examBadgeEl.className = `category-badge badge-${cat}`;
+      examBadgeEl.textContent = cat;
+    }
+
+    // Chassis location slot
+    if (examSlotEl) {
+      const s = meta.slot || 'mid_center';
+      examSlotEl.textContent = slotLabels[s] || s.replace(/_/g, ' ').toUpperCase();
     }
 
     if (examBodyEl) {
@@ -123,6 +152,15 @@
         examWarningEl.classList.remove('hidden');
       } else {
         examWarningEl.classList.add('hidden');
+      }
+    }
+
+    // Dismount & remove button visibility
+    if (btnDismountRemove) {
+      if (meta.removable === false || cat === 'critical') {
+        btnDismountRemove.style.display = 'none';
+      } else {
+        btnDismountRemove.style.display = 'inline-flex';
       }
     }
 
@@ -180,6 +218,7 @@
     showExamination,
     hideExamination,
     isExaminationOpen,
+    getExaminedInstanceId,
     removeObjectFromFeed,
     setZoomLabel
   };

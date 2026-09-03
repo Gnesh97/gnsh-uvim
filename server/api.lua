@@ -226,6 +226,9 @@ if RegisterNetEvent then
 
         TriggerClientEvent('uvim:client:examineResponse', src, true, {
             instanceId = instanceId,
+            category = def.category,
+            slot = obj.slot,
+            removable = (def.removable == true and removalAuth ~= nil),
             examination = def.examination,
             removalAuth = removalAuth
         })

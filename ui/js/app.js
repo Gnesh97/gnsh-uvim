@@ -2,6 +2,8 @@
   const rootEl = document.getElementById('uvim-root');
   const feedEl = document.getElementById('feed');
   const stageEl = document.getElementById('underbody-stage');
+  const btnDismountRemove = document.getElementById('btn-dismount-remove');
+  const btnCloseExam = document.getElementById('btn-close-exam');
 
   const Pan = () => window.UVIM_Pan || {};
   const Discovery = () => window.UVIM_Discovery || {};
@@ -21,6 +23,8 @@
   let currentObjects = [];
   let discoveryStates = {};
   let candidateInstanceId = null;
+  let activeExaminedId = null;
+  let activeExaminedRemovable = false;
 
   function getParentResourceNameSafe() {
     if (typeof GetParentResourceName === 'function') {
@@ -65,6 +69,8 @@
     velocity = { vx: 0, vy: 0 };
     discoveryStates = {};
     candidateInstanceId = null;
+    activeExaminedId = null;
+    activeExaminedRemovable = false;
     currentObjects = payload.objects || [];
 
     currentObjects.forEach(obj => {
@@ -99,6 +105,15 @@
     isOpen = false;
     cancelAnimationFrame(rafId);
     Render().unmountInspection();
+  }
+
+  function triggerDismountAndRemoval() {
+    if (!isOpen || !Render().isExaminationOpen()) return;
+    if (activeExaminedRemovable === false) return;
+
+    const instanceId = activeExaminedId;
+    stopInspection();
+    postNui('startRemovalFromNui', { instanceId: instanceId });
   }
 
   function updateLensPosition(x, y) {
@@ -251,9 +266,30 @@
     });
   }
 
+  // Action Buttons in Examination Card
+  if (btnDismountRemove) {
+    btnDismountRemove.addEventListener('click', () => {
+      triggerDismountAndRemoval();
+    });
+  }
+
+  if (btnCloseExam) {
+    btnCloseExam.addEventListener('click', () => {
+      Render().hideExamination();
+    });
+  }
+
   // Keyboard Shortcuts
   window.addEventListener('keydown', e => {
     if (!isOpen) return;
+
+    if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
+      if (Render().isExaminationOpen()) {
+        e.preventDefault();
+        triggerDismountAndRemoval();
+        return;
+      }
+    }
 
     if (e.key === 'Escape') {
       if (Render().isExaminationOpen()) {
@@ -268,7 +304,13 @@
       } else if (candidateInstanceId) {
         postNui('examineObject', { instanceId: candidateInstanceId }).then(res => {
           if (res && res.ok && res.examination) {
-            Render().showExamination(res.examination, candidateInstanceId);
+            activeExaminedId = candidateInstanceId;
+            activeExaminedRemovable = (res.removable !== false);
+            Render().showExamination(res.examination, candidateInstanceId, {
+              category: res.category,
+              slot: res.slot,
+              removable: activeExaminedRemovable
+            });
           }
         });
       }
@@ -291,6 +333,11 @@
       if (candidateInstanceId === item.instanceId) {
         candidateInstanceId = null;
         Render().hideExaminePrompt();
+      }
+      if (activeExaminedId === item.instanceId) {
+        activeExaminedId = null;
+        activeExaminedRemovable = false;
+        Render().hideExamination();
       }
     }
   });

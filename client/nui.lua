@@ -62,10 +62,27 @@ RegisterNetEvent('uvim:client:examineResponse', function(success, payload)
             cb({
                 ok = true,
                 examination = payload.examination,
-                removable = (payload.removalAuth ~= nil)
+                category = payload.category,
+                slot = payload.slot,
+                removable = (payload.removable ~= false and payload.removalAuth ~= nil)
             })
         else
             cb({ ok = false, error = payload })
         end
     end
 end)
+
+RegisterNUICallback('startRemovalFromNui', function(data, cb)
+    -- Close inspection mirror first
+    UVIM.Inspection.stop('start_removal')
+    cb({ ok = true })
+
+    -- Give animation brief moment to lower mirror, then start removal sequence
+    SetTimeout(350, function()
+        local ok, reason = UVIM.Removal.startRemoval()
+        if not ok then
+            print(string.format("[UVIM Removal] Direct removal failed: %s", tostring(reason)))
+        end
+    end)
+end)
+

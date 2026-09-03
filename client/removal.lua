@@ -21,14 +21,17 @@ function UVIM.Removal.startRemoval(vehicle)
     if not activeAuth then return false, 'no_active_auth' end
     if isRemoving then return false, 'already_removing' end
 
-    local veh = vehicle or UVIM.Vehicle.findNearestEligible(2.5)
+    local veh = vehicle or UVIM.Vehicle.findNearestEligible(3.5)
     if not veh or veh == 0 then
         return false, 'no_vehicle'
     end
 
     local removalPoint = UVIM.Vehicle.getRemovalPoint(veh, activeAuth.slot)
     local pCoords = GetEntityCoords(PlayerPedId())
-    if #(pCoords - removalPoint) > 2.0 then
+    local dist = #(pCoords - removalPoint)
+    local vDist = #(pCoords - GetEntityCoords(veh))
+
+    if dist > 3.0 and vDist > 4.0 then
         return false, 'not_at_removal_point'
     end
 
@@ -77,5 +80,29 @@ RegisterNetEvent('uvim:client:objectRemoved', function(netId, instanceId)
                 instanceId = instanceId
             })
         end
+    end
+end)
+
+-- In-world prompt thread when mirror is closed but an object is authorized for removal
+CreateThread(function()
+    while true do
+        local sleep = 800
+        if activeAuth and not isRemoving and UVIM.Inspection and not UVIM.Inspection.isActive() then
+            local ped = PlayerPedId()
+            if not IsPedInAnyVehicle(ped, false) and not IsEntityDead(ped) then
+                local veh = UVIM.Vehicle.findNearestEligible(3.5)
+                if veh and veh ~= 0 then
+                    sleep = 0
+                    BeginTextCommandDisplayHelp("STRING")
+                    AddTextComponentSubstringPlayerName("~INPUT_CONTEXT~ Tespit Edilen Parçayı Sök (~y~E~w~)")
+                    EndTextCommandDisplayHelp(0, false, true, -1)
+
+                    if IsControlJustPressed(0, 38) or IsControlJustPressed(0, 47) then -- E (38) or G (47)
+                        UVIM.Removal.startRemoval(veh)
+                    end
+                end
+            end
+        end
+        Wait(sleep)
     end
 end)

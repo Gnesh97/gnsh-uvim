@@ -88,25 +88,44 @@
         </div>
       </div>
 
-      <!-- Examination Card (Shadcn Card Architecture + Swiss Typography) -->
+      <!-- Examination Card (Shadcn Architecture + Swiss Typography) -->
       <div id="examination-card" class="hidden">
         <div class="card-inner">
           <div class="card-header">
             <div class="card-meta">
               <span class="meta-tag">OPTICAL SENSOR SCAN</span>
               <span id="exam-id" class="meta-code tabular-nums">#OBJ-00</span>
+              <span id="exam-badge" class="category-badge badge-suspicious">SUSPICIOUS</span>
             </div>
             <h2 id="exam-heading" class="card-title">INSPECTION OBJECT</h2>
           </div>
+          
           <div class="card-separator"></div>
+
+          <div class="card-details">
+            <span class="detail-label">CHASSIS LOCATION:</span>
+            <span id="exam-slot" class="detail-val">MID CHASSIS RAIL</span>
+          </div>
+          
           <div id="exam-body" class="card-content">
             <!-- Dynamically populated lines -->
           </div>
+          
           <div id="exam-warning" class="card-warning hidden">
             <!-- Warning text if critical -->
           </div>
+
+          <div class="card-separator"></div>
+          
           <div class="card-footer">
-            <span class="card-hint"><span class="keycap-sm">ESC</span> or <span class="keycap-sm">E</span> to resume feed</span>
+            <button id="btn-dismount-remove" class="btn-action btn-primary">
+              <span class="btn-key">SPACE</span>
+              <span class="btn-text">Dismount & Remove</span>
+            </button>
+            <button id="btn-close-exam" class="btn-action btn-secondary">
+              <span class="btn-key">ESC</span>
+              <span class="btn-text">Resume Feed</span>
+            </button>
           </div>
         </div>
       </div>

@@ -32,3 +32,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - UI: Made outer NUI root background 100% transparent without any backdrop filter or overlay, rendering the game world completely clear around the monitor window.
 - Config: Increased test ambient spawn rates (`npc = 0.90`, `player = 0.80`, balanced category weights) in `config/shared.lua` and documented default production rates for easy reversion.
 - Debug: Added `/uvim_reset` command to quickly clear and re-roll ambient objects on the nearest vehicle during testing.
+- UI: Redesigned the examination modal into a vertical Swiss/Shadcn card layout with dynamic category badge, chassis location, and clean typography. Fixed CSS `flex-direction: column` typo.
+- UX: Added direct removal action (`[SPACE]` / button) right inside the examination card, and added in-world help prompt (`[E] Sök`) when the mirror is closed.
