@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to `uvim` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Phase 1: Bootstrap standalone FiveM resource structure (`fxmanifest.lua`, `shared/constants.lua`, `config/shared.lua`, persistence JSON stores, pure Lua test harness `tests/lua/testlib.lua`).
+- Phase 2: Deterministic weighted selection (`shared/weighted.lua`) and 9 underbody slots with jitter and bounds clamping (`shared/slots.lua`).
+- Phase 3: Vehicle eligibility checks, class archetypes, local physical placement slots, and realistic removal points (`config/vehicles.lua`, `client/vehicle.lua`).
+- Phase 4: Underbody object catalog with 12 definitions (`config/objects.lua`) and NUI payload sanitizer (`shared/sanitize.lua`).
+- Phase 5: Server-authoritative ambient generation with conservative player/unknown profiles and strict boundary checks (`server/generation.lua`).
+- Phase 6: Authoritative underbody registry with independent stores, no re-rolls, player placement, and removal (`server/registry.lua`).
+- Phase 7: Trusted vehicle ownership resolution and server API exports (`server/ownership.lua`, `server/api.lua`).

@@ -6,6 +6,7 @@ print("Running UVIM Lua test suite...")
 require("tests.lua.weighted_test")
 require("tests.lua.slots_test")
 require("tests.lua.generation_test")
+require("tests.lua.registry_test")
 
 -- Finish and print summary
 TestLib.summary()
