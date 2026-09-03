@@ -16,3 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 6: Authoritative underbody registry with independent stores, no re-rolls, player placement, and removal (`server/registry.lua`).
 - Phase 7: Trusted vehicle ownership resolution and server API exports (`server/ownership.lua`, `server/api.lua`).
 - Phase 8: Safe JSON persistence, backup-first flush, corruption recovery, and TTL cleanup (`server/persistence.lua`, `server/main.lua`).
+- Phase 9: Security rate limits, active inspection sessions, single-use removal tokens, and placement authorizations (`server/security.lua`).
+- Phase 10: Client inspection lifecycle state machine, 250ms monitor loop, animation handling, post-inspection removal, and placement flow (`client/inspection.lua`, `client/animation.lua`, `client/nui.lua`, `client/removal.lua`, `client/placement.lua`, `client/debug.lua`, `client/main.lua`).
