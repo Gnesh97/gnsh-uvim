@@ -35,7 +35,7 @@
 
     renderObjects(payload.objects || []);
 
-    rootEl.style.display = 'block';
+    rootEl.style.display = 'flex';
     rootEl.classList.remove('hidden');
     hideExamination();
     hideExaminePrompt();

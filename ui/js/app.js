@@ -1,5 +1,6 @@
 (function() {
   const rootEl = document.getElementById('uvim-root');
+  const feedEl = document.getElementById('feed');
   const stageEl = document.getElementById('underbody-stage');
 
   const Pan = () => window.UVIM_Pan || {};
@@ -15,7 +16,7 @@
 
   let pan = { x: 0, y: 0 };
   let velocity = { vx: 0, vy: 0 };
-  let mouseScreen = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  let mouseScreen = { x: 500, y: 350 };
 
   let currentObjects = [];
   let discoveryStates = {};
@@ -42,25 +43,25 @@
   function getStageBounds() {
     const stageW = 1000;
     const stageH = 1800;
-    const vpW = window.innerWidth;
-    const vpH = window.innerHeight;
+    const feedRect = feedEl ? feedEl.getBoundingClientRect() : { width: 1080, height: 740, left: 0, top: 0 };
+    const vpW = feedRect.width || 1080;
+    const vpH = feedRect.height || 740;
 
     const scaledW = stageW * zoom;
     const scaledH = stageH * zoom;
 
-    // Center offset or clamp boundary
+    // Centered or clamped boundary inside feed viewport
     const minX = Math.min(0, vpW - scaledW);
     const maxX = 0;
     const minY = Math.min(0, vpH - scaledH);
     const maxY = 0;
 
-    return { minX, maxX, minY, maxY, scaledW, scaledH, vpW, vpH };
+    return { minX, maxX, minY, maxY, scaledW, scaledH, vpW, vpH, rect: feedRect };
   }
 
   function startInspection(payload) {
     isOpen = true;
     zoom = 1.0;
-    pan = { x: 0, y: 0 };
     velocity = { vx: 0, vy: 0 };
     discoveryStates = {};
     candidateInstanceId = null;
@@ -76,7 +77,7 @@
     Render().mountInspection(payload);
     Render().setZoomLabel(zoom);
 
-    // Center stage initially
+    // Accurately center stage initially inside monitor viewport
     const bounds = getStageBounds();
     pan.x = (bounds.vpW - bounds.scaledW) / 2;
     pan.y = (bounds.vpH - bounds.scaledH) / 2;
@@ -84,6 +85,10 @@
     mouseScreen.x = bounds.vpW / 2;
     mouseScreen.y = bounds.vpH / 2;
     updateLensPosition(mouseScreen.x, mouseScreen.y);
+
+    if (stageEl) {
+      stageEl.style.transform = `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`;
+    }
 
     lastTimestamp = performance.now();
     cancelAnimationFrame(rafId);
@@ -97,9 +102,14 @@
   }
 
   function updateLensPosition(x, y) {
-    if (!rootEl) return;
-    rootEl.style.setProperty('--mouse-x', `${x}px`);
-    rootEl.style.setProperty('--mouse-y', `${y}px`);
+    if (rootEl) {
+      rootEl.style.setProperty('--mouse-x', `${x}px`);
+      rootEl.style.setProperty('--mouse-y', `${y}px`);
+    }
+    if (feedEl) {
+      feedEl.style.setProperty('--mouse-x', `${x}px`);
+      feedEl.style.setProperty('--mouse-y', `${y}px`);
+    }
   }
 
   function loop(timestamp) {
@@ -115,7 +125,7 @@
       pan.y += velocity.vy * deltaSec;
 
       const bounds = getStageBounds();
-      // If stage is smaller than viewport, keep centered; otherwise clamp
+      // If stage is smaller than feed viewport, lock horizontally centered; otherwise clamp
       if (bounds.scaledW <= bounds.vpW) {
         pan.x = (bounds.vpW - bounds.scaledW) / 2;
       } else {
@@ -141,7 +151,8 @@
   }
 
   function checkDiscovery(deltaMs) {
-    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    const bounds = getStageBounds();
+    const viewport = { width: bounds.vpW, height: bounds.vpH };
     const lens = { x: mouseScreen.x, y: mouseScreen.y, radius: 260 };
 
     let nearestDiscoveredCandidate = null;
@@ -153,9 +164,17 @@
       if (!id) return;
 
       const state = discoveryStates[id] || { elapsedMs: 0, discovered: false };
-      const rect = el.getBoundingClientRect();
-      const isClear = Discovery().isDiscoverable ? Discovery().isDiscoverable(rect, lens, viewport) : false;
+      const elRect = el.getBoundingClientRect();
+      const rect = {
+        left: elRect.left - bounds.rect.left,
+        right: elRect.right - bounds.rect.left,
+        top: elRect.top - bounds.rect.top,
+        bottom: elRect.bottom - bounds.rect.top,
+        width: elRect.width,
+        height: elRect.height
+      };
 
+      const isClear = Discovery().isDiscoverable ? Discovery().isDiscoverable(rect, lens, viewport) : false;
       const nextState = Discovery().advanceDiscovery ? Discovery().advanceDiscovery(state, isClear, deltaMs, 1200) : state;
       discoveryStates[id] = nextState;
 
@@ -181,12 +200,20 @@
   // Pointer Movement
   window.addEventListener('mousemove', e => {
     if (!isOpen) return;
-    mouseScreen.x = e.clientX;
-    mouseScreen.y = e.clientY;
-    updateLensPosition(e.clientX, e.clientY);
+
+    const bounds = getStageBounds();
+    const rect = bounds.rect;
+
+    // Constrain relative mouse coords to feed monitor boundaries
+    const relX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    const relY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+
+    mouseScreen.x = relX;
+    mouseScreen.y = relY;
+    updateLensPosition(relX, relY);
 
     if (Pan().normalizedPointer && Pan().velocityFromPointer) {
-      const norm = Pan().normalizedPointer(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
+      const norm = Pan().normalizedPointer(relX, relY, rect.width, rect.height);
       // Invert pan: moving pointer right pans stage left to inspect right area
       velocity = Pan().velocityFromPointer(-norm.x, -norm.y, 0.15, 420 * zoom);
     }
@@ -209,6 +236,20 @@
       }
     }
   }, { passive: false });
+
+  // Backdrop click to close
+  if (rootEl) {
+    rootEl.addEventListener('click', e => {
+      if (e.target === rootEl && isOpen) {
+        if (Render().isExaminationOpen()) {
+          Render().hideExamination();
+        } else {
+          stopInspection();
+          postNui('closeInspection', {});
+        }
+      }
+    });
+  }
 
   // Keyboard Shortcuts
   window.addEventListener('keydown', e => {
