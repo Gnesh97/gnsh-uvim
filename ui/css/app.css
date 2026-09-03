@@ -36,10 +36,12 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  background-color: transparent !important;
   font-family: var(--font-sans);
   color: var(--text-primary);
-  color-scheme: dark;
 }
 
 .tabular-nums {
@@ -49,6 +51,8 @@ html, body {
 
 .hidden {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Root Fullscreen Container */
@@ -61,6 +65,13 @@ html, body {
   cursor: crosshair;
   overflow: hidden;
   z-index: 9999;
+}
+
+#uvim-root.hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
 }
 
 /* Primary Camera Feed Viewport */

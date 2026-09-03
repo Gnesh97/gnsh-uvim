@@ -35,6 +35,7 @@
 
     renderObjects(payload.objects || []);
 
+    rootEl.style.display = 'block';
     rootEl.classList.remove('hidden');
     hideExamination();
     hideExaminePrompt();
@@ -48,6 +49,10 @@
   function unmountInspection() {
     if (!rootEl) return;
     rootEl.classList.add('hidden');
+    rootEl.style.display = 'none';
+    if (underbodyImg) {
+      underbodyImg.src = '';
+    }
     hideExamination();
     hideExaminePrompt();
     if (clockInterval) {

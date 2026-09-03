@@ -25,3 +25,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 15: Two-phase secure removal flow with duration enforcement and concurrent inspector synchronization (`client/removal.lua`, `server/api.lua`, `ui/js/render.js`, `ui/js/app.js`).
 - Phase 16: External tool check resolver integration (`config/shared.lua`, `server/api.lua`).
 - Phase 17: Comprehensive maintenance APIs (`ResetAmbient`, `ClearVehicleObjects`, `ServiceVehicle`, `GetVehicleState`) and Lua API test suite (`server/registry.lua`, `server/api.lua`, `tests/lua/api_test.lua`).
+- Fix: Removed `color-scheme: dark` from `ui/index.html` and `ui/css/app.css` to eliminate FiveM CEF `#121212` background canvas occlusion, and hardened unmount transparent display state.
