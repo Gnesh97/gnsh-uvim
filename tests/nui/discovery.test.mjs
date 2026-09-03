@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const {
   distance,
   isDiscoverable,
   advanceDiscovery
-} from '../../ui/js/discovery.js';
+} = require('../../ui/js/discovery.js');
 
 test('distance calculates euclidean distance between two points', () => {
   assert.equal(distance({ x: 0, y: 0 }, { x: 3, y: 4 }), 5);

@@ -2,6 +2,10 @@
   const rootEl = document.getElementById('uvim-root');
   const stageEl = document.getElementById('underbody-stage');
 
+  const Pan = () => window.UVIM_Pan || {};
+  const Discovery = () => window.UVIM_Discovery || {};
+  const Render = () => window.UVIM_Render || {};
+
   let isOpen = false;
   let rafId = null;
   let lastTimestamp = 0;
@@ -21,7 +25,7 @@
     if (typeof GetParentResourceName === 'function') {
       return GetParentResourceName();
     }
-    return 'uvim';
+    return 'gnsh-uvim';
   }
 
   function postNui(event, data = {}) {
@@ -69,8 +73,8 @@
       };
     });
 
-    UVIM_Render.mountInspection(payload);
-    UVIM_Render.setZoomLabel(zoom);
+    Render().mountInspection(payload);
+    Render().setZoomLabel(zoom);
 
     // Center stage initially
     const bounds = getStageBounds();
@@ -89,7 +93,7 @@
   function stopInspection() {
     isOpen = false;
     cancelAnimationFrame(rafId);
-    UVIM_Render.unmountInspection();
+    Render().unmountInspection();
   }
 
   function updateLensPosition(x, y) {
@@ -106,7 +110,7 @@
     const deltaSec = deltaMs / 1000;
 
     // Update pan based on velocity (if not examining card)
-    if (!UVIM_Render.isExaminationOpen()) {
+    if (!Render().isExaminationOpen()) {
       pan.x += velocity.vx * deltaSec;
       pan.y += velocity.vy * deltaSec;
 
@@ -150,14 +154,14 @@
 
       const state = discoveryStates[id] || { elapsedMs: 0, discovered: false };
       const rect = el.getBoundingClientRect();
-      const isClear = UVIM_Discovery.isDiscoverable(rect, lens, viewport);
+      const isClear = Discovery().isDiscoverable ? Discovery().isDiscoverable(rect, lens, viewport) : false;
 
-      const nextState = UVIM_Discovery.advanceDiscovery(state, isClear, deltaMs, 1200);
+      const nextState = Discovery().advanceDiscovery ? Discovery().advanceDiscovery(state, isClear, deltaMs, 1200) : state;
       discoveryStates[id] = nextState;
 
       if (nextState.discovered && isClear) {
         const center = { x: (rect.left + rect.right) / 2, y: (rect.top + rect.bottom) / 2 };
-        const d = UVIM_Discovery.distance(center, lens);
+        const d = Discovery().distance ? Discovery().distance(center, lens) : 0;
         if (d < shortestDist) {
           shortestDist = d;
           nearestDiscoveredCandidate = id;
@@ -167,10 +171,10 @@
 
     candidateInstanceId = nearestDiscoveredCandidate;
 
-    if (candidateInstanceId && !UVIM_Render.isExaminationOpen()) {
-      UVIM_Render.showExaminePrompt();
+    if (candidateInstanceId && !Render().isExaminationOpen()) {
+      Render().showExaminePrompt();
     } else {
-      UVIM_Render.hideExaminePrompt();
+      Render().hideExaminePrompt();
     }
   }
 
@@ -181,9 +185,11 @@
     mouseScreen.y = e.clientY;
     updateLensPosition(e.clientX, e.clientY);
 
-    const norm = UVIM_Pan.normalizedPointer(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
-    // Invert pan: moving pointer right pans stage left to inspect right area
-    velocity = UVIM_Pan.velocityFromPointer(-norm.x, -norm.y, 0.15, 420 * zoom);
+    if (Pan().normalizedPointer && Pan().velocityFromPointer) {
+      const norm = Pan().normalizedPointer(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
+      // Invert pan: moving pointer right pans stage left to inspect right area
+      velocity = Pan().velocityFromPointer(-norm.x, -norm.y, 0.15, 420 * zoom);
+    }
   });
 
   // Mouse Wheel Zoom
@@ -191,14 +197,16 @@
     if (!isOpen) return;
     e.preventDefault();
 
-    const nextZ = UVIM_Pan.nextZoom(zoom, e.deltaY, zoomLevels);
-    if (nextZ !== zoom) {
-      zoom = nextZ;
-      UVIM_Render.setZoomLabel(zoom);
+    if (Pan().nextZoom && Pan().clampPan) {
+      const nextZ = Pan().nextZoom(zoom, e.deltaY, zoomLevels);
+      if (nextZ !== zoom) {
+        zoom = nextZ;
+        Render().setZoomLabel(zoom);
 
-      // Re-normalize pan into new bounds
-      const bounds = getStageBounds();
-      pan = UVIM_Pan.clampPan(pan, bounds);
+        // Re-normalize pan into new bounds
+        const bounds = getStageBounds();
+        pan = Pan().clampPan(pan, bounds);
+      }
     }
   }, { passive: false });
 
@@ -207,19 +215,19 @@
     if (!isOpen) return;
 
     if (e.key === 'Escape') {
-      if (UVIM_Render.isExaminationOpen()) {
-        UVIM_Render.hideExamination();
+      if (Render().isExaminationOpen()) {
+        Render().hideExamination();
       } else {
         stopInspection();
         postNui('closeInspection', {});
       }
     } else if (e.key === 'e' || e.key === 'E') {
-      if (UVIM_Render.isExaminationOpen()) {
-        UVIM_Render.hideExamination();
+      if (Render().isExaminationOpen()) {
+        Render().hideExamination();
       } else if (candidateInstanceId) {
         postNui('examineObject', { instanceId: candidateInstanceId }).then(res => {
           if (res && res.ok && res.examination) {
-            UVIM_Render.showExamination(res.examination, candidateInstanceId);
+            Render().showExamination(res.examination, candidateInstanceId);
           }
         });
       }
@@ -236,12 +244,12 @@
     } else if (item.action === 'closeInspection') {
       stopInspection();
     } else if (item.action === 'removeObject' && item.instanceId) {
-      UVIM_Render.removeObjectFromFeed(item.instanceId);
+      Render().removeObjectFromFeed(item.instanceId);
       currentObjects = currentObjects.filter(obj => obj.instanceId !== item.instanceId);
       delete discoveryStates[item.instanceId];
       if (candidateInstanceId === item.instanceId) {
         candidateInstanceId = null;
-        UVIM_Render.hideExaminePrompt();
+        Render().hideExaminePrompt();
       }
     }
   });
@@ -250,11 +258,11 @@
   document.querySelectorAll('.zoom-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetZoom = parseFloat(btn.dataset.zoom);
-      if (targetZoom && targetZoom !== zoom) {
+      if (targetZoom && targetZoom !== zoom && Pan().clampPan) {
         zoom = targetZoom;
-        UVIM_Render.setZoomLabel(zoom);
+        Render().setZoomLabel(zoom);
         const bounds = getStageBounds();
-        pan = UVIM_Pan.clampPan(pan, bounds);
+        pan = Pan().clampPan(pan, bounds);
       }
     });
   });

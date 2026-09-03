@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const {
   normalizedPointer,
   axisVelocity,
   velocityFromPointer,
   clampPan,
   nextZoom
-} from '../../ui/js/pan.js';
+} = require('../../ui/js/pan.js');
 
 test('normalizedPointer converts screen coords to [-1, 1] relative to center', () => {
   // Center
