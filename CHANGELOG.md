@@ -39,3 +39,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improvement: Registered UVIM options across all 32 vehicle bones in `qb-target` (doors, hood, trunk, wheels, chassis, windows) and increased distance to 5.0m so looking anywhere at the vehicle activates the target options.
 - Feature: Added standalone UVIM Interaction Menu (`/uvim_menu` or `F6` hotkey) via `ox_lib` context menu as an instant alternative to target raycasting.
 - Fix: Corrected `qb-target/client.lua` vehicle raycasting where a ped-only line-of-sight check (`HasEntityClearLosToEntity`) was inappropriately setting `entityHit = nil` on vehicles.
+- UX: Removed in-world GTA help text notification (`[E] Tespit Edilen Parçayı Sök`) to keep the screen completely clean; removal is now handled via the ALT target eye-menu, the F6 menu, or direct NUI dismount.

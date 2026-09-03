@@ -83,26 +83,3 @@ RegisterNetEvent('uvim:client:objectRemoved', function(netId, instanceId)
     end
 end)
 
--- In-world prompt thread when mirror is closed but an object is authorized for removal
-CreateThread(function()
-    while true do
-        local sleep = 800
-        if activeAuth and not isRemoving and UVIM.Inspection and not UVIM.Inspection.isActive() then
-            local ped = PlayerPedId()
-            if not IsPedInAnyVehicle(ped, false) and not IsEntityDead(ped) then
-                local veh = UVIM.Vehicle.findNearestEligible(3.5)
-                if veh and veh ~= 0 then
-                    sleep = 0
-                    BeginTextCommandDisplayHelp("STRING")
-                    AddTextComponentSubstringPlayerName("~INPUT_CONTEXT~ Tespit Edilen Parçayı Sök (~y~E~w~)")
-                    EndTextCommandDisplayHelp(0, false, true, -1)
-
-                    if IsControlJustPressed(0, 38) or IsControlJustPressed(0, 47) then -- E (38) or G (47)
-                        UVIM.Removal.startRemoval(veh)
-                    end
-                end
-            end
-        end
-        Wait(sleep)
-    end
-end)
