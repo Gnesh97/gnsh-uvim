@@ -8,6 +8,7 @@ require("tests.lua.slots_test")
 require("tests.lua.generation_test")
 require("tests.lua.registry_test")
 require("tests.lua.persistence_test")
+require("tests.lua.api_test")
 
 -- Finish and print summary
 TestLib.summary()

@@ -161,3 +161,74 @@ test("ownership resolution defaults to unknown", function()
     local cRes = UVIM.Ownership.resolve(123)
     assertEqual(cRes.kind, 'unknown')
 end)
+
+test("registry clearPersistentVehicle with different modes", function()
+    local pId = 'veh_clear_test'
+    local ctx = {
+        kind = 'player',
+        netId = 555,
+        entitySessionKey = 'entity_555',
+        persistentId = pId
+    }
+
+    UVIM.Registry.getOrCreate(ctx, 1000, function() return 0.99 end)
+
+    -- Add common ambient, illegal ambient, and player placed
+    local store = UVIM.Registry.getRawPersistentStore()
+    table.insert(store[pId].objects, {
+        instanceId = 'c1',
+        definitionId = 'loose_undertray',
+        source = 'ambient'
+    })
+    table.insert(store[pId].objects, {
+        instanceId = 'i1',
+        definitionId = 'concealed_contraband_pack',
+        source = 'ambient'
+    })
+    table.insert(store[pId].objects, {
+        instanceId = 'p1',
+        definitionId = 'magnetic_electronic_module',
+        source = 'player_placed'
+    })
+
+    assertEqual(#store[pId].objects, 3)
+
+    -- Mode: common_ambient_only (should remove loose_undertray, keep others)
+    UVIM.Registry.clearPersistentVehicle(pId, 'common_ambient_only')
+    assertEqual(#store[pId].objects, 2)
+    assertEqual(store[pId].objects[1].instanceId, 'i1')
+    assertEqual(store[pId].objects[2].instanceId, 'p1')
+
+    -- Mode: ambient_only (should remove i1, keep p1)
+    UVIM.Registry.clearPersistentVehicle(pId, 'ambient_only')
+    assertEqual(#store[pId].objects, 1)
+    assertEqual(store[pId].objects[1].instanceId, 'p1')
+
+    -- Mode: all (should clear everything)
+    UVIM.Registry.clearPersistentVehicle(pId, 'all')
+    assertEqual(#store[pId].objects, 0)
+end)
+
+test("registry resetAmbient clears ambient and resets generatedAmbient flag", function()
+    local pId = 'veh_reset_test'
+    local ctx = {
+        kind = 'player',
+        netId = 777,
+        entitySessionKey = 'entity_777',
+        persistentId = pId
+    }
+
+    UVIM.Registry.getOrCreate(ctx, 1000, function() return 0.99 end)
+    local store = UVIM.Registry.getRawPersistentStore()
+    table.insert(store[pId].objects, {
+        instanceId = 'amb_1',
+        definitionId = 'road_debris',
+        source = 'ambient'
+    })
+    assertTrue(store[pId].generatedAmbient)
+
+    UVIM.Registry.resetAmbient(pId)
+    assertFalse(store[pId].generatedAmbient)
+    assertEqual(#store[pId].objects, 0)
+end)
+

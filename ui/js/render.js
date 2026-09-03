@@ -135,6 +135,26 @@
     return examinationCard && !examinationCard.classList.contains('hidden');
   }
 
+  function getExaminedInstanceId() {
+    if (!examIdEl || !isExaminationOpen()) return null;
+    return examIdEl.textContent.replace('#', '');
+  }
+
+  function removeObjectFromFeed(instanceId) {
+    if (!objectLayer) return;
+    const el = objectLayer.querySelector(`[data-instance-id="${instanceId}"]`);
+    if (el) {
+      el.remove();
+    }
+    // If examination card is open for this object, close it
+    if (isExaminationOpen() && examIdEl) {
+      const currentShortId = examIdEl.textContent.replace('#', '').toLowerCase();
+      if (instanceId.toLowerCase().endsWith(currentShortId)) {
+        hideExamination();
+      }
+    }
+  }
+
   function setZoomLabel(value) {
     zoomBtns.forEach(btn => {
       const zoomVal = parseFloat(btn.dataset.zoom);
@@ -155,6 +175,7 @@
     showExamination,
     hideExamination,
     isExaminationOpen,
+    removeObjectFromFeed,
     setZoomLabel
   };
 })(typeof window !== 'undefined' ? window : globalThis);

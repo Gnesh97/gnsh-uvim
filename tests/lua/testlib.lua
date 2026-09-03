@@ -248,6 +248,40 @@ function TestLib.assertTableLength(tbl, length, msg)
     end
 end
 
+-- Mock FiveM globals for test runner
+if not _G.exports then
+    local registeredExports = {}
+    local uvimExports = {}
+    _G.exports = setmetatable({
+        uvim = uvimExports
+    }, {
+        __call = function(_, name, fn)
+            registeredExports[name] = fn
+            uvimExports[name] = fn
+        end,
+        __index = function(_, res)
+            if res == 'uvim' then return uvimExports end
+            return setmetatable({}, {
+                __index = function(_, fnName)
+                    return function(...) return true end
+                end
+            })
+        end
+    })
+end
+
+if not _G.TriggerEvent then
+    _G.TriggerEvent = function(...) end
+end
+
+if not _G.TriggerClientEvent then
+    _G.TriggerClientEvent = function(...) end
+end
+
+if not _G.GetResourceState then
+    _G.GetResourceState = function(...) return 'started' end
+end
+
 function TestLib.test(name, fn)
     local status, err = pcall(fn)
     if status then

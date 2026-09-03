@@ -33,22 +33,49 @@ function UVIM.Removal.startRemoval(vehicle)
     end
 
     isRemoving = true
-    local duration = activeAuth.durationMs or 2000
+    -- Step 1: Send beginRemoval request to server
+    TriggerServerEvent('uvim:server:beginRemoval', activeAuth.token)
+    return true
+end
 
+RegisterNetEvent('uvim:client:beginRemovalResponse', function(success, data)
+    if not isRemoving then return end
+
+    if not success then
+        isRemoving = false
+        print(string.format("[UVIM Removal] Begin rejected: %s", tostring(data)))
+        return
+    end
+
+    local duration = (data and data.durationMs) or 2000
+    local token = data and data.token
+
+    -- Step 2: Play animation and progress
     UVIM.Animation.playRemovalProgress(duration, function()
-        if activeAuth then
-            TriggerServerEvent('uvim:server:commitRemoval', activeAuth.token)
-        end
+        -- Step 3: Send finishRemoval request to server
+        TriggerServerEvent('uvim:server:finishRemoval', token)
     end, function(reason)
         isRemoving = false
     end)
-
-    return true
-end
+end)
 
 RegisterNetEvent('uvim:client:removalComplete', function(success, data)
     isRemoving = false
     if success then
         UVIM.Removal.clearAuth()
+    end
+end)
+
+-- Concurrent inspectors update
+RegisterNetEvent('uvim:client:objectRemoved', function(netId, instanceId)
+    local currentVeh = UVIM.Inspection and UVIM.Inspection.getCurrentVehicle()
+    if currentVeh and currentVeh ~= 0 and DoesEntityExist(currentVeh) then
+        local myNetId = NetworkGetNetworkIdFromEntity(currentVeh)
+        if myNetId == netId then
+            SendNUIMessage({
+                action = 'removeObject',
+                instanceId = instanceId
+            })
+        end
     end
 end)

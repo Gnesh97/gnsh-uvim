@@ -235,6 +235,14 @@
       startInspection(item);
     } else if (item.action === 'closeInspection') {
       stopInspection();
+    } else if (item.action === 'removeObject' && item.instanceId) {
+      UVIM_Render.removeObjectFromFeed(item.instanceId);
+      currentObjects = currentObjects.filter(obj => obj.instanceId !== item.instanceId);
+      delete discoveryStates[item.instanceId];
+      if (candidateInstanceId === item.instanceId) {
+        candidateInstanceId = null;
+        UVIM_Render.hideExaminePrompt();
+      }
     }
   });
 

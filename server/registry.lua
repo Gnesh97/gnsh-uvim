@@ -128,12 +128,21 @@ function UVIM.Registry.resetAmbient(persistentId)
 end
 
 function UVIM.Registry.clearPersistentVehicle(persistentId, mode)
-    if not persistentId or not persistentStates[persistentId] then return end
+    if not persistentId or not persistentStates[persistentId] then return false, 'not_found' end
     local state = persistentStates[persistentId]
     if mode == 'all' then
         state.objects = {}
         state.generatedAmbient = false
-    elseif mode == 'service' then
+    elseif mode == 'ambient_only' then
+        local kept = {}
+        for _, obj in ipairs(state.objects or {}) do
+            if obj.source == 'player_placed' then
+                table.insert(kept, obj)
+            end
+        end
+        state.objects = kept
+        state.generatedAmbient = false
+    elseif mode == 'common_ambient_only' or mode == 'service' then
         local kept = {}
         for _, obj in ipairs(state.objects or {}) do
             local def = Config.Objects and Config.Objects[obj.definitionId]
@@ -143,11 +152,14 @@ function UVIM.Registry.clearPersistentVehicle(persistentId, mode)
             end
         end
         state.objects = kept
+    else
+        return false, 'invalid_mode'
     end
 
     if UVIM.Persistence and UVIM.Persistence.markDirty then
         UVIM.Persistence.markDirty()
     end
+    return true
 end
 
 function UVIM.Registry.loadPersistentData(vehiclesData)

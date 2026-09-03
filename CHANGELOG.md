@@ -21,3 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 11: Swiss & Shadcn modernist inspection-camera NUI, CRT/lens overlays, 5 underbody SVGs, and 12 object SVGs (`ui/index.html`, `ui/css/app.css`, `ui/js/render.js`, `ui/assets/`).
 - Phase 12: Pointer-lock-free smooth pan controller, axis velocity curves, bounds clamping, and mouse-wheel zoom cycling (`ui/js/pan.js`, `tests/nui/pan.test.mjs`).
 - Phase 13: Manual discovery engine, lens illumination clear-view tracking, and examination card UI (`ui/js/discovery.js`, `tests/nui/discovery.test.mjs`, `ui/js/app.js`).
+- Phase 14: Trusted player object placement, server-side authorization generation, slot inference, and result events (`client/placement.lua`, `server/api.lua`, `server/security.lua`).
+- Phase 15: Two-phase secure removal flow with duration enforcement and concurrent inspector synchronization (`client/removal.lua`, `server/api.lua`, `ui/js/render.js`, `ui/js/app.js`).
+- Phase 16: External tool check resolver integration (`config/shared.lua`, `server/api.lua`).
+- Phase 17: Comprehensive maintenance APIs (`ResetAmbient`, `ClearVehicleObjects`, `ServiceVehicle`, `GetVehicleState`) and Lua API test suite (`server/registry.lua`, `server/api.lua`, `tests/lua/api_test.lua`).
