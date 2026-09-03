@@ -46,22 +46,25 @@ end)
 
 test("generation profile selection fallback", function()
     local npcProfile = UVIM.Generation.profileFor('npc')
-    assertEqual(npcProfile.objectPresentChance, 0.18)
+    assertEqual(npcProfile.objectPresentChance, Config.Generation.npc.objectPresentChance)
 
     local playerProfile = UVIM.Generation.profileFor('player')
-    assertEqual(playerProfile.objectPresentChance, 0.06)
+    assertEqual(playerProfile.objectPresentChance, Config.Generation.player.objectPresentChance)
 
     -- Unknown / invalid fallback to conservative player profile
     local unknownProfile = UVIM.Generation.profileFor('unknown')
-    assertEqual(unknownProfile.objectPresentChance, 0.06)
+    assertEqual(unknownProfile.objectPresentChance, Config.Generation.unknown.objectPresentChance)
 
     local fallbackProfile = UVIM.Generation.profileFor('invalid_garbage')
-    assertEqual(fallbackProfile.objectPresentChance, 0.06)
+    assertEqual(fallbackProfile.objectPresentChance, Config.Generation.unknown.objectPresentChance)
 end)
 
 test("generation presence boundaries", function()
-    -- NPC roll 0.1799 => present
-    local seq = { 0.1799, 0.1, 0.1, 0.1, 0.5, 0.5, 0.5 }
+    local npcChance = Config.Generation.npc.objectPresentChance
+    local playerChance = Config.Generation.player.objectPresentChance
+
+    -- NPC roll below threshold => present
+    local seq = { npcChance - 0.001, 0.1, 0.1, 0.1, 0.5, 0.5, 0.5 }
     local i = 0
     local rng = function()
         i = i + 1
@@ -71,15 +74,15 @@ test("generation presence boundaries", function()
     assertTrue(state.generatedAmbient)
     assertEqual(#state.objects, 1)
 
-    -- NPC roll 0.18 => absent
+    -- NPC roll at threshold => absent
     i = 0
-    local rng2 = function() return 0.18 end
+    local rng2 = function() return npcChance end
     local state2 = UVIM.Generation.generateAmbient('npc', rng2, 1000)
     assertTrue(state2.generatedAmbient)
     assertEqual(#state2.objects, 0)
 
-    -- Player roll 0.0599 => present
-    local seqPlayer = { 0.0599, 0.1, 0.1, 0.1, 0.5, 0.5, 0.5 }
+    -- Player roll below threshold => present
+    local seqPlayer = { playerChance - 0.001, 0.1, 0.1, 0.1, 0.5, 0.5, 0.5 }
     local iPlayer = 0
     local rng3 = function()
         iPlayer = iPlayer + 1
@@ -89,8 +92,8 @@ test("generation presence boundaries", function()
     assertTrue(state3.generatedAmbient)
     assertEqual(#state3.objects, 1)
 
-    -- Player roll 0.06 => absent
-    local rng4 = function() return 0.06 end
+    -- Player roll at threshold => absent
+    local rng4 = function() return playerChance end
     local state4 = UVIM.Generation.generateAmbient('player', rng4, 1000)
     assertTrue(state4.generatedAmbient)
     assertEqual(#state4.objects, 0)
@@ -98,8 +101,7 @@ end)
 
 test("generation category selection and instance properties", function()
     -- Force roll into critical category for NPC
-    -- Weights: common 75, suspicious 19, illegal 5, critical 1
-    -- Category roll: 0.995 (critical)
+    -- Category roll: 0.995 (critical is highest order)
     local seq = { 0.01, 0.995, 0.5, 0.5, 0.5, 0.5 }
     local idx = 0
     local rng = function()
@@ -135,6 +137,7 @@ test("statistical smoke check with deterministic pseudo-rng", function()
     end
 
     local rate = npcPresent / samples
-    -- Expected ~0.18 (+- 0.03 for 10,000 samples)
-    assertTrue(rate >= 0.15 and rate <= 0.21, string.format("NPC ambient rate %.4f outside sanity band", rate))
+    local expectedRate = Config.Generation.npc.objectPresentChance
+    -- Expected +- 0.03 for 10,000 samples
+    assertTrue(rate >= (expectedRate - 0.03) and rate <= (expectedRate + 0.03), string.format("NPC ambient rate %.4f outside sanity band for expected %.4f", rate, expectedRate))
 end)

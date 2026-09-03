@@ -16,3 +16,13 @@ RegisterCommand('uvim_place', function(source, args)
     local defId = args[1] or 'magnetic_electronic_module'
     TriggerServerEvent('uvim:server:debugRequestPlacement', defId)
 end, false)
+
+RegisterCommand('uvim_reset', function()
+    local vehicle = UVIM.Vehicle.findNearestEligible(Config.StartDistance or 3.0)
+    if not vehicle or vehicle == 0 then
+        print("[UVIM] No vehicle nearby to reset.")
+        return
+    end
+    local netId = NetworkGetNetworkIdFromEntity(vehicle)
+    TriggerServerEvent('uvim:server:debugResetVehicle', netId)
+end, false)

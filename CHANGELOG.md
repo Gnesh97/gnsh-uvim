@@ -30,3 +30,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - UI: Reconfigured NUI viewport into a centered tactical inspection device monitor (`min(84vw, 1080px)` by `min(84vh, 740px)`).
 - UI: Fixed vehicle stage coordinate offset to center vehicle underbody horizontally and vertically on inspection start.
 - UI: Made outer NUI root background 100% transparent without any backdrop filter or overlay, rendering the game world completely clear around the monitor window.
+- Config: Increased test ambient spawn rates (`npc = 0.90`, `player = 0.80`, balanced category weights) in `config/shared.lua` and documented default production rates for easy reversion.
+- Debug: Added `/uvim_reset` command to quickly clear and re-roll ambient objects on the nearest vehicle during testing.
