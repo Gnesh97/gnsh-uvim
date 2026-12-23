@@ -67,4 +67,4 @@ node --test tests/nui/pan.test.mjs tests/nui/discovery.test.mjs
 
 ## License
 
-Private repository — All rights reserved.
+MIT License — see [LICENSE](LICENSE).
